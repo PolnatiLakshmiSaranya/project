@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" type="text/css" href="styles.css">
+      </head>
+<body>
+
+<div class="quiz-container">
+    <h2>Quiz Creation</h2>
+
+    <label for="quiz-title">Quiz Title:</label>
+    <input type="text" id="quiz-title" required>
+
+    <div id="questions-container">
+
+        <div class="question">
+            <div class="question-header"><h3>Question 1</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+
+        <div class="question">
+            <div class="question-header"><h3>Question 2</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+
+        <div class="question">
+            <div class="question-header"><h3>Question 3</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+        <div class="question">
+            <div class="question-header"><h3>Question 4</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+        <div class="question">
+            <div class="question-header"><h3>Question 5</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+
+        <div class="question">
+            <div class="question-header"><h3>Question 6</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+        <div class="question">
+            <div class="question-header"><h3>Question 7</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+        <div class="question">
+            <div class="question-header"><h3>Question 8</h3><button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button></div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        </div>
+
+
+
+    </div>
+
+    <button class="add-question" onclick="addQuestion()">Add Question</button>
+    <button class="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<script>
+    let questionCount = 5; // Start with the correct count
+
+    function addQuestion() {
+        questionCount++;
+        const questionsContainer = document.getElementById('questions-container');
+        const newQuestion = document.createElement('div');
+        newQuestion.classList.add('question');
+        newQuestion.innerHTML = `
+            <div class="question-header">
+                <h3>Question ${questionCount}</h3>
+                <button onclick="removeQuestion(this.parentNode.parentNode)">Remove</button>
+            </div>
+            <label>Question:</label><input type="text" name="question-text[]" required>
+            <label>Option 1:</label><input type="text" name="option-1[]" required>
+            <label>Option 2:</label><input type="text" name="option-2[]" required>
+            <label>Option 3:</label><input type="text" name="option-3[]">
+            <label>Option 4:</label><input type="text" name="option-4[]">
+            <label>Correct Answer:</label><select name="correct-answer[]" required>
+                <option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select>
+        `;
+        questionsContainer.appendChild(newQuestion);
+    }
+
+    function removeQuestion(questionDiv) {
+        questionDiv.remove();
+    }
+
+    function submitQuiz() {
+        // ... (Your submitQuiz function code) ...
+    }
+</script>
+
+</body>
+</html>

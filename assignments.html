@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column; /* Use column for vertical layout */
+            min-height: 100vh;
+        }
+
+        .assignments-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 80%; /* Adjust as needed */
+            margin: 20px auto; /* Center the container */
+            flex: 1; /* Allow container to expand to fill available space */
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"],
+        textarea,
+        select,
+        input[type="file"] { /* Style file input */
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .assignment-list {
+            margin-top: 20px;
+            border-top: 1px solid #ddd; /* Separator line */
+            padding-top: 20px;
+        }
+
+        .assignment-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex; /* Use flexbox for layout */
+            justify-content: space-between; /* Align items to start and end */
+            align-items: center; /* Vertically center items */
+        }
+        .assignment-item-content{
+            flex: 1; /* Allow content to expand */
+        }
+        .assignment-item h3{
+            margin:0;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 10px; /* Space between buttons */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            .assignments-container {
+                width: 90%;
+                padding: 20px;
+            }
+            .assignment-item{
+                flex-direction: column; /* Stack items vertically */
+                align-items: flex-start; /* Align to the start */
+            }
+            .assignment-actions{
+                margin-top: 10px; /* Add some space above buttons */
+                flex-direction: column; /* Stack buttons */
+                width: 100%; /* Buttons full width */
+            }
+            .assignment-actions button{
+                width: 100%; /* Buttons full width */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="assignments-container">
+    <h2>Assignments</h2>
+
+    <h3>Post New Assignment</h3>
+    <label for="assignment-title">Title:</label>
+    <input type="text" id="assignment-title" required>
+
+    <label for="assignment-description">Description:</label>
+    <textarea id="assignment-description" rows="4"></textarea>
+
+    <label for="due-date">Due Date:</label>
+    <input type="date" id="due-date" required>
+
+    <label for="assignment-file">File (Optional):</label>
+    <input type="file" id="assignment-file">
+
+    <button onclick="postAssignment()">Post Assignment</button>
+
+    <div class="assignment-list">
+        <h3>Posted Assignments</h3>
+        <div id="posted-assignments">
+            </div>
+    </div>
+</div>
+
+<script>
+    function postAssignment() {
+        const title = document.getElementById('assignment-title').value;
+        const description = document.getElementById('assignment-description').value;
+        const dueDate = document.getElementById('due-date').value;
+        const fileInput = document.getElementById('assignment-file');
+        const file = fileInput.files[0]; // Get the selected file
+
+        // Here you would typically send the assignment data (including the file) to your server
+        // using AJAX or fetch.  For this example, we'll just log it to the console.
+
+        console.log("Title:", title);
+        console.log("Description:", description);
+        console.log("Due Date:", dueDate);
+        console.log("File:", file); // Log file information
+
+        // Simulate adding to the list (replace with actual data from server)
+        addAssignmentToList(title, description, dueDate, file ? file.name : "No file");
+
+        // Clear the form fields after posting
+        document.getElementById('assignment-title').value = '';
+        document.getElementById('assignment-description').value = '';
+        document.getElementById('due-date').value = '';
+        fileInput.value = ''; // Clear the file input
+    }
+
+    function addAssignmentToList(title, description, dueDate, fileName) {
+        const postedAssignments = document.getElementById('posted-assignments');
+        const assignmentItem = document.createElement('div');
+        assignmentItem.classList.add('assignment-item');
+        assignmentItem.innerHTML = `
+            <div class="assignment-item-content">
+                <h3>${title}</h3>
+                <p>${description}</p>
+                <p>Due Date: ${dueDate}</p>
+                <p>File: ${fileName}</p>
+            </div>
+            <div class="assignment-actions">
+                <button>Edit</button>
+                <button>Delete</button>
+            </div>
+        `;
+        postedAssignments.appendChild(assignmentItem);
+    }
+
+    // You would typically load existing assignments from your server when the page loads
+    // For this example, we'll just add some dummy data
+    addAssignmentToList("Math Homework", "Solve problems 1-10", "2024-03-15", "math_problems.pdf");
+    addAssignmentToList("Science Project", "Research on climate change", "2024-03-22", "climate_report.docx");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person Details</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(#007bff, 0.2);
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .edit-mode input {
+            border: 1px dashed #007bff;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+   </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Person Details</h1>
+
+        <form id="personForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" value="John Doe" required pattern="[A-Za-z\s]+" title="Please enter only letters and spaces">
+                <span class="error-message" id="nameError"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="john.doe@example.com" required>
+                <span class="error-message" id="emailError"></span>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" value="123-456-7890" required pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Please use the format XXX-XXX-XXXX">
+                <span class="error-message" id="phoneError"></span>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="editButton">Edit</button>
+                <button type="button" id="saveButton" style="display: none;">Save</button>
+                <button type="button" id="cancelButton" style="display: none;">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('personForm');
+        const editButton = document.getElementById('editButton');
+        const saveButton = document.getElementById('saveButton');
+        const cancelButton = document.getElementById('cancelButton');
+        const formElements = form.elements;
+        const errorMessages = {
+            name: document.getElementById('nameError'),
+            email: document.getElementById('emailError'),
+            phone: document.getElementById('phoneError')
+        };
+
+        function toggleEditMode(isEditing) {
+            for (let i = 0; i < formElements.length; i++) {
+                const element = formElements[i];
+                if (element.tagName === 'INPUT') {
+                    element.disabled = !isEditing;
+                    element.classList.toggle('edit-mode', isEditing);
+                }
+            }
+            editButton.style.display = isEditing ? 'none' : 'block';
+            saveButton.style.display = isEditing ? 'block' : 'none';
+            cancelButton.style.display = isEditing ? 'block' : 'none';
+        }
+
+        editButton.addEventListener('click', () => {
+            toggleEditMode(true);
+        });
+
+        saveButton.addEventListener('click', () => {
+            let isValid = true;
+
+            // Clear all error messages before validating
+            for (const field in errorMessages) {
+                errorMessages[field].textContent = "";
+            }
+
+            for (const field in errorMessages) {
+                const inputField = form.elements[field];
+                if (!inputField.checkValidity()) {
+                    errorMessages[field].textContent = inputField.title || "This field is required."; // Use the title attribute for custom messages.
+                    isValid = false;
+                }
+            }
+
+            if (isValid) {
+                toggleEditMode(false);
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                console.log("Name:", name, "Email:", email, "Phone:", phone);
+
+                form.reset();
+                // Set initial values after reset if needed
+                document.getElementById('name').value = "John Doe";
+                document.getElementById('email').value = "john.doe@example.com";
+                document.getElementById('phone').value = "123-456-7890";
+            }
+        });
+
+        cancelButton.addEventListener('click', () => {
+            toggleEditMode(false);
+        });
+
+        toggleEditMode(false);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4; /* Light gray background */
+            display: flex;
+            flex-direction: column; /* Stack header, content, footer */
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            background-color: #007bff; /* Blue header */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            flex: 1; /* Allow main content to take up available space */
+            padding: 20px;
+            text-align: center; /* Center content within main */
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        button { /* Style the logout button */
+            background-color: #dc3545; /* Red button */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px; /* Add some space above the button */
+        }
+    </style>
+    <script>
+        // JavaScript code should be placed here
+        function checkLogin() {
+            // Code to check login status
+            console.log("Checking login status...");
+        }
+
+        function logout() {
+            // Code to handle logout
+            console.log("Logging out...");
+        }
+    </script>
+</head>
+<body onload="checkLogin()">
+    <header>
+        <h1>Student Portal</h1>
+    </header>
+    <main>
+        <p>Welcome, Student! This is your portal.</p>
+        <button onclick="logout()">Logout</button>
+    </main>
+    <footer>
+        &copy; 2023 MentorAI
+    </footer>
+</body>
+</html>
